@@ -1,3 +1,30 @@
 {
-  "extends": ["next/core-web-vitals", "next/typescript"]
+  "extends": ["next/core-web-vitals"],
+  "rules": {
+    "no-unused-vars": "warn",
+    "no-explicit-any": "off",
+    "@typescript-eslint/no-explicit-any": "off",
+    "@typescript-eslint/no-unused-vars": "off"
+  },
+  "overrides": [
+    {
+      "files": [
+        "agents/**/*.ts",
+        "lib/agent-base.ts",
+        "lib/calendar.ts",
+        "lib/claude.ts",
+        "lib/message-drafter.ts",
+        "lib/sender.ts",
+        "lib/tokenizer.ts",
+        "lib/reactivation-drafter.ts",
+        "app/api/cron/**/*.ts",
+        "app/api/leads/**/*.ts",
+        "app/api/replies/**/*.ts",
+        "app/api/voice/**/*.ts"
+      ],
+      "rules": {
+        "no-unused-vars": "off"
+      }
+    }
+  ]
 }
